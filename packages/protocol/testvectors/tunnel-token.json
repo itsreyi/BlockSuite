@@ -1,0 +1,11 @@
+{
+  "publicKeyBase64": "3ulztq9aOo1MgtAtEteYYSSUBqPB+CB8rCxQlnNJEpY=",
+  "token": "eyJhbGciOiJFZERTQSJ9.eyJ3aWxkY2FyZCI6InRlc3QxMjMiLCJzdWIiOiJ0ZXN0LXVzZXIiLCJpc3MiOiJtaW5lcm91dGUiLCJpYXQiOjE3ODgwMzg0MzAsImV4cCI6NDA3MDkwODgwMH0.OM1LxuYUXEo__ydFwPs_nAWdqA0MVyTx0Pj1dlOTR3kmN7bdQoRlBVtKRL_E4YXb9-P3JNVKzctVeQAq-UEyAA",
+  "claims": {
+    "sub": "test-user",
+    "wildcard": "test123",
+    "iss": "mineroute",
+    "iat": 1788038430,
+    "exp": 4070908800
+  }
+}

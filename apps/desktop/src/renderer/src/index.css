@@ -1,0 +1,78 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "tw-animate-css";
+
+/* dark = our [data-theme="dark"] attribute on <html>, not a .dark class */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Guideline tokens (verbatim). Dark is the default; light overrides. */
+:root, :root[data-theme="dark"] {
+  --bg:#0b0d10; --surface:#14171c; --surface-2:#1b1f26; --border:#232a33;
+  --primary:#4f46e5; --primary-ink:#ffffff; --primary-deco:#6366f1; --primary-text:#818cf8;
+  --secondary:#7d8794; --text:#e6e8ec; --muted:#9aa3af;
+  --success:#22c55e; --error:#ef4444; --warning:#f59e0b; --info:#3b82f6;
+  --font-sans:"Inter", ui-sans-serif, system-ui, sans-serif;
+}
+:root[data-theme="light"] {
+  --bg:#f6f7f9; --surface:#ffffff; --surface-2:#f0f2f5; --border:#e2e6eb;
+  --primary:#4f46e5; --primary-ink:#ffffff; --primary-deco:#6366f1; --primary-text:#4338ca;
+  --secondary:#6b7480; --text:#0b0d10; --muted:#5a636e;
+  --success:#16a34a; --error:#dc2626; --warning:#b45309; --info:#2563eb;
+}
+
+/* Map runtime CSS vars → Tailwind utilities (inline = emit var(), theme-switchable) */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-ink: var(--primary-ink);
+  --color-primary-deco: var(--primary-deco);
+  --color-primary-text: var(--primary-text);
+  --color-secondary: var(--secondary);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-success: var(--success);
+  --color-error: var(--error);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --radius: 8px;
+  --radius-sm: 6px;
+  --font-sans: var(--font-sans);
+}
+
+/* Shared focus ring (works on any background) */
+.focus-ring:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px color-mix(in oklab, var(--primary-deco) 45%, transparent);
+}
+
+/* Smooth theme transition; RD2 applies .theme-anim to the shell root */
+.theme-anim { transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
+@media (prefers-reduced-motion: reduce) { .theme-anim { transition: none; } }
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  * { margin: 0; }
+  /* App-wide: scrollbars invisible everywhere (still scrollable via wheel,
+     trackpad and keyboard). Electron app, so this is intentional and global. */
+  * { scrollbar-width: none; -ms-overflow-style: none; }
+  *::-webkit-scrollbar { width: 0; height: 0; display: none; }
+  html, body, #root { height: 100%; }
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  button { background-color: transparent; border: 0; color: inherit; font: inherit; cursor: pointer; }
+}
+
+/* Scrollable without a visible scrollbar (wheel / trackpad / keyboard still work). */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

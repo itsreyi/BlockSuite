@@ -1,0 +1,18 @@
+node_modules/
+dist/
+out/
+build/
+*.log
+.env
+.env.*
+.DS_Store
+.turbo/
+cp-bundle/
+apps/relay/bin/
+
+apps/desktop/resources/jre/
+
+# Keep the packaging icon (build/ is otherwise ignored globally)
+!apps/desktop/build/
+!apps/desktop/build/icon.ico
+!apps/desktop/build/icon.png

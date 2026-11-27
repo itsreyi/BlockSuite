@@ -1,0 +1,19 @@
+*.go text eol=lf
+
+# Shell scripts, systemd units and the Caddyfile are hand-copied to the
+# production host (see infra/README.md, "Applying a provisioning change
+# without root SSH") and executed there by bash/systemd, which reject CRLF
+# outright. Force LF in the repository and on checkout so a Windows clone
+# with core.autocrlf=true never reintroduces it.
+*.sh text eol=lf
+*.service text eol=lf
+*.timer text eol=lf
+infra/Caddyfile text eol=lf
+infra/journald/*.conf text eol=lf
+*.py text eol=lf
+infra/tests/fixtures/*.jsonl text eol=lf
+
+# The whole tree that is copied to the host, not one rule per file type:
+# every per-type rule above arrived only after its type had broken there.
+# scripts/check-line-endings.sh fails CI if anything under infra/ escapes it.
+infra/** text eol=lf

@@ -1,0 +1,17 @@
+{
+  "name": "@blocksuite2/protocol",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "jose": "^6.2.10",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.11"
+  }
+}

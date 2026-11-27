@@ -1,0 +1,17 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /><title>BlockSuite</title>
+    <script>
+      try {
+        var t = localStorage.getItem('bs2-theme');
+        document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

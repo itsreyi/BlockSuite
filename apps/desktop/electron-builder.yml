@@ -1,0 +1,35 @@
+appId: net.mineroute.blocksuite
+productName: BlockSuite
+# electron is a caret range in a pnpm workspace, which electron-builder can't
+# always infer; pin it explicitly so packaging is deterministic.
+electronVersion: 44.0.0
+directories:
+  output: dist
+  buildResources: build
+files:
+  - out/**
+  - package.json
+extraResources:
+  - from: resources/jre
+    to: jre
+win:
+  target:
+    - nsis
+  icon: build/icon.ico
+  artifactName: BlockSuite-Setup-${version}.exe
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: BlockSuite
+linux:
+  target:
+    - AppImage
+  icon: build/icon.png
+  category: Game
+  artifactName: BlockSuite-${version}.AppImage
+publish:
+  provider: generic
+  url: https://api.mineroute.net/updates
